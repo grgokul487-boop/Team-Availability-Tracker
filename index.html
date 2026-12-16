@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Availability Tracker</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="brand" href="#overview">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+                </span>
+                <span>TeamPulse</span>
+            </a>
+            <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links" id="nav-links" aria-label="Main">
+                <a href="#overview">Overview</a>
+                <a href="#team">Team members</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" id="overview">
+            <p class="eyebrow">Dashboard</p>
+            <h1>Team Availability Tracker</h1>
+            <p class="subtitle">See who is ready to work and update availability in one tap.</p>
+        </section>
+
+        <section class="stats" aria-label="Team statistics" aria-live="polite">
+            <article class="stat">
+                <p class="stat-label">Total Members</p>
+                <p class="stat-value" id="total-count">&ndash;</p>
+            </article>
+            <article class="stat stat-available">
+                <p class="stat-label"><span class="dot"></span>Available Members</p>
+                <p class="stat-value" id="available-count">&ndash;</p>
+            </article>
+            <article class="stat stat-unavailable">
+                <p class="stat-label"><span class="dot"></span>Unavailable Members</p>
+                <p class="stat-value" id="unavailable-count">&ndash;</p>
+            </article>
+        </section>
+
+        <section id="team">
+            <div class="section-head">
+                <h2>Team members</h2>
+                <p>Changes are saved automatically.</p>
+            </div>
+            <div class="message" id="message">
+                <p id="message-text">Loading team members&hellip;</p>
+                <button type="button" id="retry-button" hidden>Try again</button>
+            </div>
+            <div class="grid" id="members"></div>
+        </section>
+    </main>
+
+    <footer class="container footer">Team Availability Tracker &middot; Flask + SQLite</footer>
+
+    <div class="toasts" id="toasts"></div>
+    <noscript>Please enable JavaScript to use this dashboard.</noscript>
+</body>
+</html>
